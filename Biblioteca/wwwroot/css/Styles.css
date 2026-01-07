@@ -1,0 +1,380 @@
+﻿:root {
+    --accent: #ff7a18;
+    --muted: #6c757d;
+    --card-bg: linear-gradient(135deg, rgba(255,122,24,0.06), rgba(0,0,0,0.01));
+}
+
+body {
+    background: linear-gradient(180deg, #fff 0%, #fff9f2 100%);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    padding-bottom: 3rem;
+}
+
+.navbar-brand strong {
+    color: var(--accent);
+}
+
+.hero {
+    background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    border-radius: .5rem;
+    color: #fff;
+    padding: 3.5rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+}
+
+    .hero .overlay {
+        background: rgba(0,0,0,0.25);
+        padding: 2rem;
+        border-radius: .5rem;
+    }
+
+.card-recipe {
+    border: none;
+    border-radius: 14px;
+    background: var(--card-bg);
+    transition: transform .18s ease, box-shadow .18s ease;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+    .card-recipe:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(23,23,23,0.12);
+    }
+
+    .card-recipe .recipe-image {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+        display: block;
+    }
+
+.floating-add {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 1050;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+.tag {
+    background: rgba(0,0,0,0.06);
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: #333;
+}
+
+.meta-badge {
+    background: rgba(255,122,24,0.12);
+    color: #ff7a18;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    display: inline-block;
+    font-size: .85rem;
+}
+
+.no-data {
+    color: var(--muted);
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+footer {
+    margin-top: 4rem;
+    padding: 2rem 0;
+    color: #465;
+}
+
+.modal-css {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+    .modal-css:target {
+        display: flex;
+    }
+
+.modal-inner {
+    width: 100%;
+    max-width: 940px;
+    background: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    overflow: auto;
+    max-height: 90vh;
+    position: relative;
+}
+
+    .modal-inner .modal-body {
+        padding: 1.25rem;
+    }
+
+.modal-close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    background: transparent;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    text-decoration: none;
+    z-index: 3001;
+}
+
+    .modal-close:hover {
+        color: #000;
+    }
+
+.reader-css {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 2100;
+    padding: 2rem;
+    overflow: auto;
+}
+
+    .reader-css:target {
+        display: block;
+    }
+
+.reader-inner {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+    .reader-inner .close {
+        float: right;
+        text-decoration: none;
+        font-size: 1.05rem;
+        color: #333;
+    }
+
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 1.2rem;
+    }
+
+    .card-recipe .recipe-image {
+        height: 140px;
+    }
+
+    .modal-inner {
+        max-width: 95%;
+    }
+}
+
+.book-card {
+    background: #f3e9d7;
+    border-radius: 12px;
+    padding: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+    .book-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+.book-cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.book-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2rem;
+    height: 2.2rem;
+}
+
+
+.book-author {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-tag {
+    display: inline-block;
+    font-size: 0.70rem;
+    background: #eef2ff;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #4e5cf7;
+}
+
+.book-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    font-size: 1rem;
+    color: #666;
+}
+
+    .book-actions i {
+        font-size: 1rem;
+        color: #666;
+        transition: color .2s ease, transform .15s ease;
+    }
+
+        .book-actions i:hover {
+            color: #333;
+        }
+
+    .book-actions button {
+        all: unset;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
+ 
+    .book-actions i.favorito {
+        color: #dc3545 !important;
+    }
+
+    .book-actions button:active i {
+        transform: scale(1.3);
+    }
+
+.floating-heart {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 10px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #dc3545; /* rojo corazón */
+    font-size: 1.5rem;
+}
+
+    .floating-heart:hover {
+        transform: scale(1.1);
+        transition: 0.2s;
+    }
+#fav-count {
+    font-size: 0.7rem;
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+}
+
+.toast-fav {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    background: #198754;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: .85rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all .3s ease;
+    z-index: 3000;
+}
+
+    .toast-fav.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.book-actions .bi-heart-fill,
+.book-actions i.favorito {
+    color: #dc3545 !important;
+}
+.fav-btn i {
+    transition: transform .2s ease, color .2s ease;
+}
+
+.fav-btn i.favorito {
+    color: crimson;
+    animation: pop .25s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.favoritos-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favoritos-modal {
+    background: #fff;
+    width: 95%;
+    max-width: 1200px;
+    max-height: 90vh;
+    border-radius: 16px;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.favoritos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.favoritos-close {
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #555;
+    transition: .2s;
+}
+
+    .favoritos-close:hover {
+        color: #dc3545;
+        transform: scale(1.1);
+    }
+

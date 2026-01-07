@@ -1,0 +1,145 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Security.Claims
+
+<!doctype html>
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>@ViewData["Title"] - OpenLibrary</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/Styles.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-book-fill fs-3 me-2" style="color:var(--accent)"></i>
+                <div>
+                    <div style="line-height:1;"><strong>Open</strong>Library</div>
+                    <small class="text-muted">Comparte tus lecturas</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <form method="get" asp-controller="Home" asp-action="Index" class="d-flex">
+
+                        <select name="genero"
+                                class="form-select form-select-sm me-2"
+                                style="width:150px;"
+                                onchange="this.form.submit()">
+                            <option value="">Todos</option>
+
+                            @if (ViewBag.Generos != null)
+                            {
+                                foreach (var genero in (List<string>)ViewBag.Generos)
+                                {
+                                    <option value="@genero"
+                                            selected="@(genero == (string)ViewBag.GeneroSeleccionado)">
+                                        @genero
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <input name="buscar"
+                               value="@Context.Request.Query["buscar"]"
+                               class="form-control form-control-sm me-2"
+                               placeholder="Buscar libros..." />
+                        <button class="btn btn-primary btn-sm">
+                            Buscar
+                        </button>
+                    </form>
+
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item me-2">
+                            <span class="nav-link">Bienvenido, @User.FindFirstValue(System.Security.Claims.ClaimTypes.Name)!</span>
+                        </li>
+                        <li class="nav-item me-2">
+                            <form method="post" asp-controller="Account" asp-action="Logout">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-primary btn-sm"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Iniciar sesión
+                            </a>
+                        </li>
+
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-secondary btn-sm"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Registrarse
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white mt-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <strong>OpenLibrary</strong> © 2025
+                <div class="text-muted small">Proyecto — Desarrollado por Ronaldo Cruz Hernandez</div>
+            </div>
+            <div>
+                <small class="text-muted">Ingenieria En Sistemas Computacionales</small>
+            </div>
+        </div>
+    </footer>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a href="@Url.Action("Favoritos", "Home")" class="floating-heart" title="Mis favoritos">
+            <i class="bi bi-heart-fill"></i>
+            <span id="fav-count" class="badge bg-danger rounded-circle position-absolute top-0 start-100 translate-middle">
+                @(ViewBag.FavCount ?? 0)
+            </span>
+        </a>
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.fav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const libroId = this.dataset.libroId;
+                    const icon = this.querySelector('i');
+
+                    fetch('/Home/ToggleFavorito', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: libroId
+                    }).then(res => res.json())
+                      .then(favCount => {
+                          icon.classList.toggle('bi-heart-fill');
+                          icon.classList.toggle('bi-heart');
+                          const counter = document.getElementById('fav-count');
+                          if(counter) counter.textContent = favCount;
+                      });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

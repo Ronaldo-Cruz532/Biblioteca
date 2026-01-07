@@ -1,0 +1,85 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Biblioteca.Models.ViewModels.UsuariosViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Registrarse";
+}
+
+<div class="d-flex justify-content-center align-items-center min-vh-100 library-bg">
+    <div class="login-card shadow floating-card">
+
+        <div class="text-center mb-4">
+            <div class="icon-wrapper mb-3">
+                <img src="~/icon/Registrar.png" alt="Registrar icon" class="login-icon" />
+            </div>
+            <h2 class="fw-bold mb-1">Crear cuenta</h2>
+            <p class="text-muted small">Únete a OpenLibrary y comienza a descubrir y compartir libros.</p>
+        </div>
+
+        <form method="post" asp-controller="Account" asp-action="Register">
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input asp-for="Username" class="form-control" type="text" placeholder="Tu nombre" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input asp-for="Email" class="form-control" type="email" placeholder="correo@ejemplo.com" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input asp-for="Password" class="form-control" type="password" placeholder="Contraseña" required />
+            </div>
+
+            @Html.ValidationSummary()
+
+            <button class="btn btn-primary w-100 mt-3">Registrarme</button>
+
+            <div class="mt-3 text-center">
+                <a asp-action="Login" class="text-decoration-none text-primary fw-semibold">Ya tengo cuenta</a>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center text-muted small">
+            OpenLibrary © 2025
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .library-bg {
+        position: relative;
+        background: url('/images/library-background.jpg') no-repeat center center;
+        background-size: cover;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .library-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(6px);
+            z-index: 0;
+        }
+
+    .login-card {
+        position: relative;
+        z-index: 1;
+        max-width: 400px;
+        width: 100%;
+        background: rgba(255,255,255,0.95);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .login-icon {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+    }
+
+</style>

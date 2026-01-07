@@ -1,0 +1,231 @@
+﻿@model Biblioteca.Models.ViewModels.FavoritosViewModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Mis favoritos";
+}
+<section class="favoritos-overlay">
+    <div class="favoritos-modal">
+        <div class="favoritos-header">
+            <h3>❤️ Mis favoritos</h3>
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="favoritos-close"
+               title="Cerrar">
+                ✕
+            </a>
+        </div>
+        @if (!Model.Favoritos.Any())
+        {
+            <div class="alert alert-info text-center">
+                No tienes libros en favoritos.
+            </div>
+        }
+        else
+        {
+            <section id="booksGrid">
+                <div class="row g-4">
+
+                    @foreach (var libro in Model.Favoritos)
+                    {
+                        <div class="col-6 col-md-4 col-lg-2">
+
+                            <div class="book-card">
+
+                                <a href="#detail-book-@libro.Id"
+                                   class="text-decoration-none text-reset">
+
+                                    <div class="book-cover">
+                                        <img src="@(string.IsNullOrEmpty(libro.ImagenPortada)
+                                                                                         ? "https://via.placeholder.com/150x210?text=Sin+Portada"
+                                                                                         : Url.Content("~/uploads/images/" + libro.ImagenPortada))"
+                                                                                                                                                  alt="@libro.Titulo">
+                                                                                                                                         </div>
+
+                                    <div class="book-info mt-2">
+                                        <h6 class="book-title">@libro.Titulo</h6>
+                                        <p class="book-author text-muted mb-1">
+                                            @(string.IsNullOrEmpty(libro.Autor)
+                                                                                ? "Autor desconocido"
+                                                                                : libro.Autor)
+                                                                                          </p>
+                                                                                          <span class="book-tag">
+                                            @(string.IsNullOrEmpty(libro.Genero)
+                                                                                ? "Sin género"
+                                                                                : libro.Genero)
+                                </span>
+                            </div>
+                        </a>
+
+                                <div class="book-actions">
+                                    <form asp-controller="Favoritos"
+                                          asp-action="Quitar"
+                                          method="post">
+                                        <input type="hidden" name="libroId" value="@libro.Id" />
+                                        <button type="submit" class="fav-btn">
+                                            <i class="bi bi-heart-fill favorito"></i>
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                                }
+
+                </div>
+            </section>
+        }
+
+    </div>
+</section>
+@foreach (var libro in Model.Favoritos)
+{
+    var userId = User.FindFirst("UserId")?.Value;
+    bool esDuenio = userId != null && int.Parse(userId) == libro.IdUsuario;
+    <section id="detail-book-@libro.Id" class="modal-css" aria-hidden="true">
+        <div class="modal-inner position-relative">
+            <a href="#" class="modal-close">×</a>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <img src="@(string.IsNullOrEmpty(libro.ImagenPortada)
+                                                         ? "https://via.placeholder.com/300x420?text=Sin+Portada"
+                                                         : Url.Content("~/uploads/images/" + libro.ImagenPortada))"
+                                                                                                                  class="w-100 rounded"
+                                                                                                                  alt="@libro.Titulo">
+                                                                                                         </div>
+
+                    <div class="col-md-7">
+                        <h3>@libro.Titulo</h3>
+
+                        <div class="mb-2">
+                            <span class="tag">
+                                @(string.IsNullOrEmpty(libro.Genero) ? "Sin género" : libro.Genero)
+                            </span>
+                            <small class="text-muted ms-2">
+                                @(string.IsNullOrEmpty(libro.Autor) ? "Autor desconocido" : libro.Autor)
+                            </small>
+                        </div>
+
+                        <p>
+                            @(string.IsNullOrEmpty(libro.Descripcion)
+                                                    ? "Sin descripción disponible."
+                                                    : libro.Descripcion)
+                    </p>
+
+                        <h6>Información</h6>
+                        <div class="mb-3">
+                            <span class="meta-badge">@libro.Autor</span>
+                            <span class="meta-badge">
+                                Publicado: @libro.FechaPublicacion.ToShortDateString()
+                            </span>
+                        </div>
+
+                        <div class="mt-4">
+                        @if (!string.IsNullOrEmpty(libro.ArchivoPdf))
+                            {
+                                <a href="@Url.Content("~/" + libro.ArchivoPdf)"
+                                   target="_blank"
+                                   class="btn btn-primary w-100 mb-2">
+                                    📖 Leer ahora
+                                </a>
+
+                                <a href="@Url.Content("~/" + libro.ArchivoPdf)"
+                                   download
+                                   class="btn btn-outline-success w-100 mb-3">
+                                    📥 Descargar PDF
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="alert alert-secondary text-center py-2">
+                                    PDF no disponible
+                                </div>
+                            }
+                        </div>
+
+                        @if (esDuenio)
+                        {
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="#edit-book-@libro.Id" class="btn btn-warning w-50">
+                                    ✏ Editar
+                                </a>
+                                <a href="#delete-book-@libro.Id" class="btn btn-danger w-50">
+                                    🗑 Eliminar
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="edit-book-@libro.Id" class="modal-css" aria-hidden="true">
+        <div class="modal-inner position-relative">
+            <a href="#" class="modal-close">×</a>
+            <div class="modal-body">
+                <h3>Editar libro</h3>
+
+                <form method="post" action="/Libros/Editar" enctype="multipart/form-data">
+                    <input type="hidden" name="Id" value="@libro.Id">
+
+                    <div class="mb-2">
+                        <label>Título</label>
+                        <input type="text" name="Titulo" class="form-control" value="@libro.Titulo" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Autor</label>
+                        <input type="text" name="Autor" class="form-control" value="@libro.Autor" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Descripción</label>
+                        <textarea name="Descripcion" class="form-control">@libro.Descripcion</textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Género</label>
+                        <input type="text" name="Genero" class="form-control" value="@libro.Genero" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Imagen Portada</label>
+                        <input type="file" name="NuevaPortada" class="form-control">
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Archivo PDF</label>
+                        <input type="file" name="NuevoPdf" class="form-control">
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-warning">Guardar</button>
+                        <a href="#detail-book-@libro.Id" class="btn btn-outline-danger">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section id="delete-book-@libro.Id" class="modal-css" aria-hidden="true">
+        <div class="modal-inner position-relative">
+            <a href="#" class="modal-close">×</a>
+            <div class="modal-body text-center">
+                <h3>¿Eliminar libro?</h3>
+                <p>Esta acción no se puede deshacer.</p>
+
+                <form method="post" action="/Libros/Eliminar">
+                    <input type="hidden" name="Id" value="@libro.Id">
+                    <button type="submit" class="btn btn-danger w-100 mb-2">
+                        🗑 Eliminar definitivamente
+                    </button>
+                    <a href="#detail-book-@libro.Id" class="btn btn-outline-secondary w-100">
+                        Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </section>
+}
